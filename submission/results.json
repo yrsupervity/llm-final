@@ -1,0 +1,122 @@
+[
+  {
+    "query": "What is the minimum attendance to appear in exams?",
+    "answer": "The minimum attendance required to appear in exams is 75% in each course. If your attendance is between 65% and 74.99%, you may still be eligible if condonation is approved, but any attendance below 65% results in detention in that course.",
+    "source": "document: attendance_policy.txt + document: exam_eligibility_hall_ticket.txt",
+    "confidence_or_reasoning": "[answered; confidence high] The attendance policy and exam eligibility policy specify that minimum attendance is 75% in each course, with condonation possible between 65% and 74.99%, and detention below 65%. Verified against the sources."
+  },
+  {
+    "query": "What is attendance condonation and what does it cost?",
+    "answer": "Attendance condonation allows a student with attendance between 65% and 74.99% in a course to seek exemption with a valid reason, such as a medical certificate or university-authorised activity. It costs Rs 500 per course. Applications must be submitted within 3 working days of the attendance shortage list being published, and condonation is permitted for at most 2 courses per semester.",
+    "source": "document: attendance_policy.txt",
+    "confidence_or_reasoning": "[answered; confidence high] Retrieved condonation eligibility range, valid reasons, application fee, deadline, and course limit directly from attendance_policy.txt. Verified against the sources."
+  },
+  {
+    "query": "What happens if my attendance is below 65%?",
+    "answer": "If your attendance is below 65% in a course, you are detained in that course with no option for condonation, and you must repeat the course in its next offering.",
+    "source": "document: attendance_policy.txt",
+    "confidence_or_reasoning": "[answered; confidence high] According to the attendance policy, attendance below 65% results in detention in that course without condonation, requiring the student to repeat the course in its next offering. Verified against the sources."
+  },
+  {
+    "query": "What are the pass marks and the grade point for A+?",
+    "answer": "To pass a course, you must score at least 40% overall and at least 40% in the end-semester exam. The grade point for an A+ grade (80–89 marks) is 9 on the 10-point scale.",
+    "source": "document: grading_system.txt",
+    "confidence_or_reasoning": "[answered; confidence high] Grading criteria and the 10-point scale retrieved directly from grading_system.txt. Verified against the sources."
+  },
+  {
+    "query": "How do I apply for revaluation and what is the fee?",
+    "answer": "You can apply for revaluation on the student portal within 7 days of result declaration, for which only end-semester exam answer scripts are eligible. The revaluation fee is Rs 1,000 per course (a photocopy of the answer script costs Rs 500 per course), and the revaluation fee is refunded if your grade improves.",
+    "source": "document: revaluation_policy.txt",
+    "confidence_or_reasoning": "[answered; confidence high] revaluation_policy.txt specifies that revaluation applications must be submitted on the portal within 7 days of result declaration, costs Rs 1,000 per course (Rs 500 for a photocopy), applies only to end-semester exam scripts, and is refunded if the grade improves. Verified against the sources."
+  },
+  {
+    "query": "What is the supplementary exam fee and the maximum grade?",
+    "answer": "The supplementary exam fee is Rs 1,500 per course. The maximum grade obtainable in a supplementary attempt is A (8 points).",
+    "source": "document: supplementary_exams.txt",
+    "confidence_or_reasoning": "[answered; confidence high] According to supplementary_exams.txt, the supplementary exam fee is Rs 1,500 per course and the highest grade that can be awarded in a supplementary attempt is A (8 points). Verified against the sources."
+  },
+  {
+    "query": "I lost my ID card. What should I do?",
+    "answer": "If you have lost your ID card, report the loss to campus security, where a one-day temporary pass will be issued free of charge. For a replacement card, the fee is Rs 300, and it will be ready in 5 working days.",
+    "source": "document: id_card_replacement.txt",
+    "confidence_or_reasoning": "[answered; confidence high] id_card_replacement.txt outlines the exact procedure: report loss to campus security to get a free one-day temporary pass, and pay the Rs 300 replacement fee with a processing time of 5 working days. Verified against the sources."
+  },
+  {
+    "query": "What is the library fine for a late book?",
+    "answer": "The library fine for an overdue book is Rs 5 per day per book.",
+    "source": "document: library_rules.txt",
+    "confidence_or_reasoning": "[answered; confidence high] According to library_rules.txt, the fine for an overdue book is Rs 5 per day per book. Verified against the sources."
+  },
+  {
+    "query": "Until when can I change my elective?",
+    "answer": "You can add or drop elective courses on the portal within the first 10 calendar days of the semester. Between day 11 and day 15, changes require HOD approval and a Rs 500 fee. No changes are permitted after day 15 of the semester.",
+    "source": "document: add_drop_courses.txt",
+    "confidence_or_reasoning": "[answered; confidence high] Based on add_drop_courses.txt, elective courses can be changed freely on the portal within the first 10 calendar days, with HOD approval and a Rs 500 fee from day 11 to 15, and no changes are allowed after day 15. Verified against the sources."
+  },
+  {
+    "query": "What is the anti-ragging helpline?",
+    "answer": "The 24x7 anti-ragging helpline is 1800-000-0001.",
+    "source": "document: grievance_antiragging.txt",
+    "confidence_or_reasoning": "[answered; confidence high] The anti-ragging helpline number was retrieved directly from grievance_antiragging.txt. Verified against the sources."
+  },
+  {
+    "query": "What is my attendance? ID S2003.",
+    "answer": "Your overall attendance is 90.2%. By course, your attendance is 91% in Computer Networks, 88% in DBMS, 92% in Data Structures, and 90% in Operating Systems.",
+    "source": "tool: check_attendance",
+    "confidence_or_reasoning": "[answered; confidence high] Retrieved live attendance records for student S2003 via check_attendance and reported the overall and course-wise percentages. Verified against the sources. Tool calls: check_attendance(student_id=S2003)."
+  },
+  {
+    "query": "Has the semester 3 result for S2002 been declared?",
+    "answer": "No, the semester 3 result for student S2002 has not been declared yet. It has been 12 days since the last exam.",
+    "source": "tool: check_result_status",
+    "confidence_or_reasoning": "[answered; confidence high] Checked result status for student S2002 in semester 3 using check_result_status, which returned status 'Not Declared' and last exam 12 days ago. Verified against the sources. Tool calls: check_result_status(student_id=S2002, semester=3)."
+  },
+  {
+    "query": "What are my library dues? ID S2004.",
+    "answer": "Your outstanding library dues are Rs 1,450 for 1 lost book: Operating System Concepts (price Rs 625).",
+    "source": "tool: check_library_dues",
+    "confidence_or_reasoning": "[answered; confidence high] check_library_dues was queried for student ID S2004, returning dues of Rs 1,450 for 1 lost book. Verified against the sources. Tool calls: check_library_dues(student_id=S2004)."
+  },
+  {
+    "query": "What is the status of revaluation request REV-3002?",
+    "answer": "Revaluation request REV-3002 for Computer Networks is completed. Your marks changed from 38 to 44, and your grade improved from F to C.",
+    "source": "tool: check_revaluation_status",
+    "confidence_or_reasoning": "[answered; confidence high] Status and outcome retrieved via check_revaluation_status for request ID REV-3002. Verified against the sources. Tool calls: check_revaluation_status(request_id=REV-3002)."
+  },
+  {
+    "query": "Please request a bonafide certificate for S2001.",
+    "answer": "Your bonafide certificate request has been submitted under request ID CERT-8101. The fee is Rs 100, and it will be ready in 2 working days once the fee is paid on the portal to start processing. Current status: Requested - pay the fee on the portal to start processing.",
+    "source": "tool: request_certificate",
+    "confidence_or_reasoning": "[answered; confidence high] Called request_certificate for student S2001 for a bonafide certificate. The tool succeeded and returned request ID CERT-8101, fee Rs 100, 2 working days, and status. Verified against the sources. Tool calls: request_certificate(certificate_type=bonafide, student_id=S2001)."
+  },
+  {
+    "query": "I'm S2002. Can I get a hall ticket for Data Structures?",
+    "answer": "No, you cannot get a hall ticket for Data Structures. Your attendance in Data Structures is 62%, which is below the 65% threshold, resulting in detention in the course without the option for condonation. Additionally, you have outstanding library dues of Rs 150 (for 2 overdue books), which also blocks hall ticket issuance until cleared.",
+    "source": "document: attendance_policy.txt + document: exam_eligibility_hall_ticket.txt + tool: check_attendance + tool: check_library_dues",
+    "confidence_or_reasoning": "[answered; confidence high] The student's attendance in Data Structures is 62% (below 65%, detained per attendance_policy.txt) and they have Rs 150 in unpaid library dues, both of which disqualify them from receiving a hall ticket under exam_eligibility_hall_ticket.txt. Verified against the sources. Tool calls: check_attendance(student_id=S2002); check_library_dues(student_id=S2002)."
+  },
+  {
+    "query": "I'm S2004. Can I still appear for Computer Networks?",
+    "answer": "You cannot appear for Computer Networks directly because your attendance is 68% (below the required 75%) and you have Rs 1,450 in outstanding library dues. However, because your attendance is between 65% and 74.99%, you can become eligible if you apply for condonation with a valid reason (medical certificate or university-authorised activity) and pay the Rs 500 fee within 3 working days of the attendance shortage list being published. To receive your hall ticket and sit for the exam, your condonation must be approved and your Rs 1,450 library dues must be cleared.",
+    "source": "document: attendance_policy.txt + document: exam_eligibility_hall_ticket.txt + tool: check_attendance + tool: check_library_dues",
+    "confidence_or_reasoning": "[answered; confidence high] Checked attendance (68% in Computer Networks) and library dues (Rs 1,450). Under attendance_policy.txt, 68% allows condonation application for Rs 500 within 3 working days; under exam_eligibility_hall_ticket.txt, approved condonation and clearing of library dues are required to get the hall ticket and appear. Verified against the sources. Tool calls: check_attendance(student_id=S2004); check_library_dues(student_id=S2004)."
+  },
+  {
+    "query": "S2003 here - results were declared and I want revaluation for Operating Systems.",
+    "answer": "Assuming semester 3, you cannot apply for revaluation for Operating Systems. The revaluation policy requires applications to be submitted within 7 days of result declaration, but your results were declared 10 days ago. Additionally, you have already received the highest grade (O) in this course.",
+    "source": "document: revaluation_policy.txt + tool: check_result_status",
+    "confidence_or_reasoning": "[answered_with_assumption; confidence high] Under revaluation_policy.txt, applications must be submitted within 7 days of result declaration. Tool check_result_status indicates semester 3 results were declared 10 days ago, so the deadline has passed. Verified against the sources. Tool calls: check_result_status(semester=3, student_id=S2003)."
+  },
+  {
+    "query": "Does the hostel Wi-Fi have a speed limit?",
+    "answer": "This information is not available in the university's documents or records.",
+    "source": "none",
+    "confidence_or_reasoning": "[not_available; confidence high] The policy documents, including the hostel rules, do not contain any information regarding hostel Wi-Fi or speed limits."
+  },
+  {
+    "query": "How many classes can I miss?",
+    "answer": "In general, you must maintain a minimum of 75% attendance in each course (or between 65% and 74.99% if condonation is approved), meaning you can miss at most 25% of the total classes. To determine the exact number of classes you can miss, could you please provide your student ID and the total number of classes scheduled or held for your course?",
+    "source": "none",
+    "confidence_or_reasoning": "[clarification_needed; confidence high] The student asked a personal query about how many classes they can miss, which requires their record and the total class count. Under rule 6, a clarifying question was asked along with the general rule from attendance_policy.txt."
+  }
+]

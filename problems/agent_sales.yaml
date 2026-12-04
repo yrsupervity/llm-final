@@ -1,0 +1,38 @@
+title: "Sales Insights Agent"
+subtitle: "Tool-calling agent that writes safe SQL over sales data"
+problem_statement: >
+  Business users ask questions about 2025 sales. The agent must answer with exact
+  numbers by querying the data, never by guessing.
+mode: agent
+
+system_prompt: >
+  You are a sales analytics assistant for an electronics retailer. Revenue is in INR.
+
+data:
+  tables:                             # each file becomes a SQL table named after the file
+    - data/sales/sales.csv
+    - data/sales/products.csv
+  input_file: data/sales_questions.csv
+  id_column: id
+  text_column: question
+
+agent:
+  max_steps: 6
+  tools: [describe_tables, sql_query]   # add search_docs if there are documents too
+
+output:
+  path: outputs/submission.json
+  format: json
+  fields:
+    - {name: id}
+    - {name: answer}
+
+eval:
+  testset: eval/agent_testset.csv     # question, expected_answer, expected_tool
+  use_llm_judge: true
+
+sample_questions:
+  - "Which region generated the highest revenue?"
+  - "Top 3 products by units sold in Q4?"
+  - "Compare Online vs Retail revenue by month"
+  - "What share of orders had a discount?"

@@ -1,0 +1,37 @@
+# Atlas SkillTech University exam: the UI runs the same assistant as run.py (../assistant.py).
+title: "Atlas Student Academic & Exam Support Assistant"
+subtitle: "Gemini agent: 16 policy documents in context + 7 live backend tools (tools_stub.py)"
+problem_statement: >
+  Answer an enrolled student's question with a grounded response. Static policy comes from the
+  documents, live values and actions come from the backend tools, some questions need both.
+  Unanswerable questions get "not available" (source none); underspecified ones get a clarifying
+  question or an explicitly stated assumption.
+mode: agent
+engine: atlas
+
+data:
+  docs_dir: docs/docs
+
+agent:
+  max_steps: 6
+  tools: []
+
+output:
+  path: outputs/results.json
+  format: json
+  fields:
+    - {name: query}
+    - {name: answer}
+    - {name: source}
+    - {name: confidence_or_reasoning}
+
+eval:
+  use_llm_judge: false
+
+sample_questions:
+  - "I'm S2004. Can I still appear for Computer Networks?"
+  - "What is the status of ticket TKT-7001?"
+  - "How much does a transcript cost and how long does it take?"
+  - "Has my result been declared? I'm S2001."
+  - "How many classes can I miss?"
+  - "Does the hostel Wi-Fi have a speed limit?"

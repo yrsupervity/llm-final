@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light, airy system: cool grey canvas, white cards with large radii, one vivid blue.
+   Tokens are RGB channels so Tailwind opacity modifiers work (bg-accent/10 etc.). */
+:root {
+  color-scheme: light;
+  --bg: 243 244 247;         /* canvas    #f3f4f7 */
+  --panel: 255 255 255;      /* cards */
+  --subtle: 246 247 249;     /* inputs, tracks  #f6f7f9 */
+  --line: 234 236 240;       /* hairlines #eaecf0 */
+  --fg: 17 24 39;            /* ink       #111827 */
+  --muted: 107 114 128;      /* secondary #6b7280 */
+  --faint: 156 163 175;      /* tertiary  #9ca3af */
+  --accent: 37 99 235;       /* blue      #2563eb */
+  --accent-fg: 255 255 255;
+  --good: 22 163 74;         /* #16a34a */
+  --warn: 217 119 6;         /* #d97706 */
+  --bad: 220 38 38;          /* #dc2626 */
+}
+
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body {
+  @apply bg-bg text-fg;
+  font-feature-settings: "cv11", "ss01";
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgb(255 255 255 / 0.9), transparent 70%),
+    radial-gradient(900px 500px at 100% 0%, rgb(219 230 254 / 0.45), transparent 70%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .surface { @apply rounded-3xl border border-black/[0.05] bg-panel shadow-card; }
+  .label { @apply text-xs font-medium text-muted; }
+  .input {
+    @apply h-10 rounded-full border border-line bg-panel px-4 text-sm text-fg outline-none transition-[border-color,box-shadow] duration-200
+      placeholder:text-faint focus:border-accent focus:ring-4 focus:ring-accent/10;
+  }
+  .kbd { @apply rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] text-muted shadow-[0_1px_0_rgb(0_0_0/0.04)]; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+/* The glossy assistant orb. Layers: specular highlight, bounce light from below, body. */
+.orb {
+  background:
+    radial-gradient(circle at 50% 112%, rgb(147 197 253 / 0.9) 0%, rgb(147 197 253 / 0) 46%),
+    radial-gradient(circle at 36% 30%, #7fb0ff 0%, #3b7bff 30%, #2563eb 58%, #1d4ed8 78%, #1e3a8a 100%);
+  box-shadow:
+    inset -10px -14px 26px rgb(15 32 110 / 0.42),
+    inset 6px 8px 18px rgb(255 255 255 / 0.28),
+    0 18px 36px -14px rgb(37 99 235 / 0.6);
+}
+.orb[data-state="offline"] { filter: grayscale(1) brightness(1.15); }
+
+/* Dashboard composition (see app/page.tsx).
+   Phones: one column. Tablets: the assistant on top, widgets in pairs (natural heights).
+   Wide screens: the assistant in the middle, three widgets down each side, the whole thing sized to one screen. */
+/* Home page: the assistant card only (the evaluation and spend panels were removed from the UI). */
+.hub-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "asst";
+}
+@media (min-width: 1280px) {
+  .hub-grid {
+    grid-template-columns: minmax(0, 980px);
+    justify-content: center;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "asst";
+    /* one screen = viewport minus header (72px) and page padding; floor keeps each widget >= ~196px, cap stops it ballooning */
+    height: clamp(620px, calc(100dvh - 7.5rem), 880px);
+  }
+  /* Widgets stretch to their cell and charts take the height that is left. Outside the hub they keep fixed heights. */
+  .hub-grid .surface { padding: 16px 18px; }
+  .hub-grid [data-widget-head] { margin-bottom: 8px; }
+  .hub-grid [data-widget-link] { margin-top: 8px; }
+  .hub-grid .widget-body { container-type: size; }
+  .hub-grid [data-fit] { flex: 1 1 0; height: auto; min-height: 48px; }
+  .hub-grid [data-fit="gauge"] { min-height: 0; width: 100%; max-width: 230px; }
+  .hub-grid [data-fit="donut"] { flex: none; height: 100%; width: auto; aspect-ratio: 1 / 1; max-height: 136px; min-height: 76px; }
+  .hub-grid [data-fit-legend] { gap: 3px; }
+}
+/* Inside a short widget (wide-screen hub), drop the optional extras rather than overflow. */
+@container (max-height: 112px) {
+  [data-optional] { display: none; }
+}
+@container (max-height: 156px) {
+  [data-optional="tall"] { display: none; }
+}
+
+::selection { background: rgb(var(--accent) / 0.18); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--fg) / 0.12); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--fg) / 0.22); }
+::-webkit-scrollbar-track { background: transparent; }
+
+.react-flow__attribution { display: none; }
+.react-flow { --xy-background-color: transparent; }
+.react-flow__edge-path { transition: stroke 0.3s ease; }
+.prose pre { @apply rounded-2xl border border-line bg-subtle text-fg; }
+.prose code { @apply text-fg; }
+.prose :where(code):not(:where(pre *))::before, .prose :where(code):not(:where(pre *))::after { content: ""; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

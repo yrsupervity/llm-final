@@ -1,0 +1,37 @@
+title: "Review Intelligence"
+subtitle: "Structured extraction & classification of customer reviews"
+problem_statement: >
+  Classify each customer review by sentiment and topic, and write a one-line summary,
+  in the exact JSON/CSV schema required.
+mode: extract
+
+system_prompt: >
+  You analyse e-commerce customer reviews for an electronics store.
+
+data:
+  input_file: data/reviews/reviews.csv
+  id_column: id
+  text_column: text
+
+output:
+  path: outputs/submission.csv
+  format: csv
+  fields:
+    - {name: id}
+    - {name: sentiment, enum: [positive, neutral, negative], description: "Overall sentiment"}
+    - {name: category, enum: [delivery, quality, price, support, other], description: "Main topic of the review"}
+    - {name: summary, description: "One short sentence summary"}
+
+few_shot:
+  - input: "Arrived a week late but works perfectly."
+    output: {sentiment: neutral, category: delivery, summary: "Late delivery, product works well."}
+  - input: "Support team replaced my faulty unit the same day!"
+    output: {sentiment: positive, category: support, summary: "Fast replacement by support."}
+
+eval:
+  testset: eval/extract_testset.csv   # id, text + gold columns named like the fields
+  use_llm_judge: false
+
+sample_questions:
+  - "The phone overheats while charging and the shop refused a refund."
+  - "Great price during Diwali sale, delivery in one day!"

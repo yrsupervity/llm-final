@@ -1,0 +1,11 @@
+question,expected_answer,expected_tool
+Which region generated the highest total revenue?,"South with total revenue of 8,498,275.00.",sql_query
+Which product sold the most units?,Zen Tablet with 195 units sold.,sql_query
+Which month of 2025 had the highest revenue?,February (month 2).,sql_query
+What percentage of revenue came from the Online channel?,About 29.2% of total revenue.,sql_query
+What is the average revenue per order?,"About 50,663.15 per order.",sql_query
+What was the total revenue from the Electronics category?,"26,062,125.00.",sql_query
+How many orders had a discount applied?,286 orders.,sql_query
+What was the West region's revenue in Q4 (October to December)?,"1,812,330.00.",sql_query
+Which product category brings in the most revenue?,Electronics.,sql_query
+How many orders are in the dataset?,600 orders.,sql_query

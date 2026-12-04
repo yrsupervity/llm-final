@@ -1,0 +1,43 @@
+# ============================================================================
+#  PROBLEM CONFIG  —  on exam day, copy one of these files and edit it.
+#  mode: rag | agent | extract
+# ============================================================================
+title: "Nimbus HR Policy Assistant"
+subtitle: "RAG over company policy documents with cited answers"
+problem_statement: >
+  Employees ask questions about leave, remote work, expenses and IT security.
+  Answer accurately from the policy documents and cite the source for every answer.
+mode: rag
+
+system_prompt: >
+  You are Nimbus Labs' HR policy assistant. You answer employee questions using only
+  the official policy documents provided to you.
+
+data:
+  docs_dir: data/policy_docs          # .pdf .md .txt .docx .html .csv
+  input_file: data/policy_questions.csv   # batch input -> submission file
+  id_column: id
+  text_column: question
+
+rag:
+  chunk_size: 800        # chars per chunk   (try 400 / 800 / 1200 in the improvement pass)
+  chunk_overlap: 150
+  top_k: 4
+
+output:                  # the EXACT format the examiner wants
+  path: outputs/submission.csv
+  format: csv            # csv | json | jsonl
+  fields:
+    - {name: id}
+    - {name: answer, description: "Answer to the question"}
+    - {name: sources, description: "Documents used"}
+
+eval:
+  testset: eval/rag_testset.csv       # question, expected_answer, expected_source
+  use_llm_judge: true
+
+sample_questions:
+  - "How many days of annual leave do I get?"
+  - "Can I fly business class to Singapore?"
+  - "What should I do if I lose my laptop?"
+  - "Who approves an expense claim of INR 35,000?"

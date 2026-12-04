@@ -1,0 +1,17 @@
+question,expected_answer,expected_source
+How many days of annual leave do full-time employees get?,"24 days of paid annual leave per year, credited at 2 days per month.",leave_policy
+How many unused leave days can be carried forward?,Up to 10 unused days can be carried forward; the rest lapses on 31 March.,leave_policy
+When is a medical certificate needed for sick leave?,For sick leave longer than 2 consecutive days.,leave_policy
+How long is parental leave for non-birth parents?,"4 weeks of paid leave, taken within 6 months of birth or adoption.",leave_policy
+Which days are mandatory office days for hybrid employees?,Tuesdays and Thursdays.,remote_work
+Can interns work in hybrid mode?,"No, interns and employees on probation must work from the office five days a week.",remote_work
+What is the home office allowance?,"A one-time INR 25,000 allowance plus up to INR 1,500 per month for internet.",remote_work
+How many days can I work from another country?,"Up to 30 days per calendar year, with prior HR approval.",remote_work
+Within how many days must expense claims be submitted?,Within 30 days of the expense date; claims after 60 days are not reimbursed.,expense_policy
+When is business class allowed?,For flights longer than 8 hours or with prior written VP approval.,expense_policy
+What is the hotel limit in metro cities?,"INR 7,000 per night.",expense_policy
+"Who approves an expense claim of INR 35,000?","The line manager and the finance controller, since it is above INR 20,000.",expense_policy
+How long must passwords be?,"At least 14 characters, changed every 90 days.",it_security
+How quickly must a lost laptop be reported?,"Within 2 hours, to the IT helpdesk.",it_security
+How often are phishing simulations run?,Every quarter.,it_security
+What is the company's policy on stock options?,The documents do not cover stock options.,

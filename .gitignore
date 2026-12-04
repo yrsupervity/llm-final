@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.cache/
+node_modules/
+.next/
+frontend/out/
+*.pyc
+.budget/
+traces/

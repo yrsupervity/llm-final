@@ -1,0 +1,25 @@
+id,text,sentiment,category
+R001,The earbuds arrived two days late and the box was crushed.,negative,delivery
+R002,"Absolutely love the sound quality on this speaker, crystal clear!",positive,quality
+R003,Way too expensive for what you get. Not worth the price.,negative,price
+R004,Customer support resolved my issue in 10 minutes. Great service.,positive,support
+R005,"It's okay. Does the job, nothing special.",neutral,quality
+R006,"Delivery was super fast, got it the next morning.",positive,delivery
+R007,Screen started flickering after a week. Terrible build quality.,negative,quality
+R008,"Good value for money, cheaper than other brands with similar specs.",positive,price
+R009,I called support three times and nobody could help me.,negative,support
+R010,Package came on the expected date.,neutral,delivery
+R011,"The watch strap broke within a month, very disappointed.",negative,quality
+R012,"Fair price, about what I expected to pay.",neutral,price
+R013,Chat agent was polite and processed my refund quickly.,positive,support
+R014,"Courier left the parcel in the rain, the charger was soaked.",negative,delivery
+R015,"Battery life is excellent, lasts two full days.",positive,quality
+R016,"Price went up by 20% a week after launch, feels unfair.",negative,price
+R017,Support replied by email after two days with a generic answer.,neutral,support
+R018,Perfect packaging and the tracking updates were accurate.,positive,delivery
+R019,The laptop is fine for basic work but gets warm.,neutral,quality
+R020,Waited 45 minutes on hold and the call dropped. Worst support ever.,negative,support
+R021,"Amazing discount during the sale, grabbed two!",positive,price
+R022,Order was shipped to the wrong address and took a week to fix.,negative,delivery
+R023,The monitor colours are accurate and the stand is sturdy.,positive,quality
+R024,"Normal experience, nothing to complain about regarding cost.",neutral,price
